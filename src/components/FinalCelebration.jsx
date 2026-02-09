@@ -102,9 +102,10 @@ Samvit`;
         .celebration-layout {
           display: flex;
           width: 100vw;
-          height: 100vh;
+          min-height: 100vh;
           background: transparent;
-          overflow: hidden;
+          overflow-x: hidden;
+          overflow-y: auto; /* Allow scrolling if screen is too short/small */
         }
 
         /* Gallery Section Styling */
@@ -112,26 +113,28 @@ Samvit`;
           flex: 1.2;
           display: flex;
           flex-direction: column;
-          padding: 3rem;
+          padding: 2rem;
           background: linear-gradient(to right, rgba(255,255,255,0.4), transparent);
           border-right: 1px solid rgba(244, 114, 182, 0.2);
+          min-width: 320px;
         }
 
         .gallery-header {
-          margin-bottom: 2rem;
+          margin-bottom: 1.5rem;
           text-align: left;
+          flex-shrink: 0;
         }
         
         .gallery-header h2 {
-          font-size: 2.5rem;
+          font-size: clamp(1.8rem, 4vw, 2.5rem);
           color: #be185d;
           font-weight: 800;
-          margin-bottom: 0.5rem;
+          margin-bottom: 0.2rem;
         }
         
         .gallery-header p {
           color: #db2777;
-          font-size: 1.1rem;
+          font-size: 1rem;
           opacity: 0.8;
         }
 
@@ -142,62 +145,71 @@ Samvit`;
           align-items: center;
           justify-content: center;
           position: relative;
+          width: 100%;
+          min-height: 500px; /* Ensure enough height for photo + controls */
         }
 
         .framer-stage {
           width: 100%;
-          height: 480px; /* Fixed height to stabilize layout and prevent button flickering */
+          flex: 1;
           display: flex;
           justify-content: center;
           align-items: center;
           perspective: 1000px;
+          min-height: 300px;
         }
 
         .fancy-photo-card {
+           width: 90%;
            max-width: 320px;
-           max-height: 450px;
-           padding: 12px 12px 50px 12px;
+           height: auto;
+           max-height: 380px;
+           padding: 12px 12px 45px 12px;
            background: white;
            box-shadow: 
-            0 20px 50px rgba(0,0,0,0.1),
+            0 15px 35px rgba(0,0,0,0.1),
             0 5px 15px rgba(0,0,0,0.05);
            position: relative;
            display: flex;
            flex-direction: column;
+           transform-style: preserve-3d;
         }
 
         .fancy-photo-card img {
-          max-width: 100%;
-          max-height: 100%;
+          width: 100%;
+          height: auto;
+          max-height: 300px;
           object-fit: contain;
           border: 1px solid #eee;
         }
 
         .tape {
           position: absolute;
-          top: -15px;
+          top: -12px;
           left: 50%;
           transform: translateX(-50%) rotate(-2deg);
-          width: 100px;
-          height: 35px;
-          background: rgba(255, 255, 255, 0.4);
+          width: 80px;
+          height: 30px;
+          background: rgba(255, 255, 255, 0.5);
           backdrop-filter: blur(2px);
           box-shadow: 0 2px 5px rgba(0,0,0,0.05);
           z-index: 5;
         }
 
         .fancy-controls {
-          margin-top: 3rem;
+          margin-top: 1.5rem;
           display: flex;
-          gap: 1.5rem;
+          gap: 1rem;
           align-items: center;
+          flex-shrink: 0;
+          z-index: 20;
         }
 
         .nav-btn {
           border: 2px solid #f472b6;
           background: white;
           color: #db2777;
-          padding: 0.8rem 2.2rem;
+          padding: 0.6rem 1.8rem;
           border-radius: 50px;
           font-family: 'Outfit', sans-serif;
           font-weight: 700;
@@ -206,28 +218,28 @@ Samvit`;
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 1rem;
+          font-size: 0.95rem;
         }
 
         .nav-btn:hover {
           background: #f472b6;
           color: white;
-          transform: translateY(-3px) scale(1.05);
-          box-shadow: 0 10px 20px rgba(244, 114, 182, 0.2);
+          transform: translateY(-2px);
         }
 
         .nav-btn.prev {
-          padding: 0.8rem 1.2rem;
-          min-width: 60px;
+          padding: 0.6rem 1rem;
+          min-width: 50px;
         }
 
         .photo-indicator {
-          margin-top: 1.5rem;
-          font-size: 0.9rem;
+          margin-top: 1rem;
+          font-size: 0.85rem;
           font-weight: 600;
           color: #db2777;
           opacity: 0.6;
           letter-spacing: 1px;
+          flex-shrink: 0;
         }
 
         /* Letter Section Styling */
@@ -237,12 +249,14 @@ Samvit`;
           justify-content: center;
           align-items: center;
           background: rgba(255,255,255,0.1);
-          padding: 2rem;
+          padding: 1.5rem;
+          min-width: 320px;
         }
 
         .letter-inner {
            width: 100%;
            height: 100%;
+           max-height: 800px;
            display: flex;
            justify-content: center;
            align-items: center;
@@ -252,18 +266,21 @@ Samvit`;
           .celebration-layout {
             flex-direction: column;
             overflow-y: auto;
+            height: auto;
           }
           .gallery-section {
             border-right: none;
-            padding: 2rem;
+            padding: 1.5rem;
             min-height: 100vh;
+            flex: none;
           }
           .letter-section {
-            min-height: 90vh;
+            min-height: 100vh;
             border-top: 2px dashed #f472b6;
+            flex: none;
           }
-          .framer-stage {
-            max-width: 85vw;
+          .gallery-main {
+            min-height: 600px;
           }
         }
       `}</style>
